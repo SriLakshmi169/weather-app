@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Simple Weather App</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <main class="app">
+      <header class="header">
+        <div class="brand">
+          <div class="logo" aria-hidden="true">W</div>
+          <div>
+            <h1>Weather</h1>
+            <p class="subtitle">Simple, fast, and mobile-friendly</p>
+          </div>
+        </div>
+      </header>
+
+      <form id="weatherForm" class="row">
+        <input
+          id="cityInput"
+          type="text"
+          placeholder="Enter city name (e.g., London)"
+          autocomplete="off"
+          required
+        />
+        <button id="searchBtn" type="submit">Get Weather</button>
+      </form>
+
+      <div id="loadingText" class="status" aria-live="polite"></div>
+      <div id="errorText" class="error" aria-live="polite"></div>
+
+      <section id="result" class="result" aria-live="polite">
+        <div class="top">
+          <div class="place">
+            <h2 id="cityName">City: -</h2>
+            <div class="meta">
+              <span id="lastUpdated">Last updated: -</span>
+              <span class="dot" aria-hidden="true">•</span>
+              <span id="autoRefresh">Auto refresh: -</span>
+            </div>
+          </div>
+          <div class="temp">
+            <span id="tempC">-</span><span class="unit">°C</span>
+          </div>
+        </div>
+
+        <div class="hero">
+          <img
+            id="weatherIcon"
+            class="icon"
+            src=""
+            alt=""
+            width="72"
+            height="72"
+            decoding="async"
+          />
+          <div class="heroText">
+            <div class="heroLabel">Right now</div>
+            <div class="heroValue" id="heroSummary">-</div>
+          </div>
+        </div>
+
+        <div class="grid">
+          <div class="metric">
+            <div class="label">Description</div>
+            <div class="value" id="description">-</div>
+          </div>
+          <div class="metric">
+            <div class="label">Humidity</div>
+            <div class="value"><span id="humidity">-</span>%</div>
+          </div>
+        </div>
+      </section>
+
+      <p class="hint">
+        Uses the OpenWeatherMap API via a tiny local server. Put your API key in
+        <code>.env</code> (it will not be pushed to GitHub).
+      </p>
+    </main>
+
+    <script src="script.js"></script>
+  </body>
+</html>
+
